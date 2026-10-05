@@ -13,4 +13,4 @@ class Privacidade(models.Model):
     contribuicao_neg = models.CharField(verbose_name="Contribuição Negativa", max_length=16, choices=neg)
     
     def __str__(self):
-        return self.titulo
+        return f"Consentimento: {self.consentimento}, Contribuição Positiva: {self.contribuicao_pos}, Contribuição Negativa: {self.contribuicao_neg}"
