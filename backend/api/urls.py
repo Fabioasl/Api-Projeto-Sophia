@@ -8,7 +8,8 @@ from .routers.artefatoRequisito import artefatoRequisitoRouter
 from .routers.cdu import cduRouter
 from .routers.historiaUsuario import historiaUsuarioRouter
 from .routers.tratamento import tratamentoRouter
-
+from .routers.privacidade import privacidadeRouter
+from .routers.requisitos import requisitosRouter
 
 urlpatterns = [
     path("", include(projetoRouter.urls)),
@@ -20,4 +21,7 @@ urlpatterns = [
     path("", include(cduRouter.urls)),
     path("", include(historiaUsuarioRouter.urls)),
     path("", include(tratamentoRouter.urls)),
+    path("", include(privacidadeRouter.urls)),
+    path("", include(requisitosRouter.urls)),
+
 ]
