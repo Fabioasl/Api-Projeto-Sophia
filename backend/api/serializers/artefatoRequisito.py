@@ -12,43 +12,30 @@ class ArtefatoRequisitoSerializer(serializers.ModelSerializer):
         model = ArtefatoRequisito
         fields = "__all__"
 
-class ArtefatoCreateSerializer(serializers.Serializer):
-    
-    tipo = serializers.ChoiceField(choices=ArtefatoRequisito.Tipo.choices)
-
-    conteudo = serializers.DictField()
-
-    
-    exibe_dado_pessoal = serializers.BooleanField(default=False)
-    dados_pessoais_exibidos = serializers.CharField(allow_blank=True, default="")
-    exibe_dado_sensivel = serializers.BooleanField(default=False)
-    dados_sensiveis_exibidos = serializers.CharField(allow_blank=True, default="")
-
-    
-    # requisitos_seguranca = serializers.PrimaryKeyRelatedField(
-    #     queryset=Requisitos.objects.filter(categoria=Requisitos.Categoria.SEGURANCA),
-    #     many=True,
-    #     required=False,
-    # )
-
     def validate(self, attrs):
-        # Escolhe o serializer do conteúdo conforme o tipo
-        serializer_conteudo = {
-            ArtefatoRequisito.Tipo.HU: HistoriaUsuarioSerializer,
-            ArtefatoRequisito.Tipo.CDU: CduSerializer,
-        }[attrs["tipo"]]
+        # Em PATCH, considera o valor que já existe na instância
+        hu = attrs.get("historia_usuario", getattr(self.instance, "historia_usuario", None))
+        cdu = attrs.get("caso_de_uso", getattr(self.instance, "caso_de_uso", None))
 
-        s = serializer_conteudo(data=attrs["conteudo"])
-        if not s.is_valid():
-            raise serializers.ValidationError({"conteudo": s.errors})
-        attrs["conteudo"] = s.validated_data
+        if hu and cdu:
+            raise serializers.ValidationError(
+                "Escolha apenas uma história de usuário OU um caso de uso, não os dois."
+            )
+        if not hu and not cdu:
+            raise serializers.ValidationError(
+                "Informe uma história de usuário ou um caso de uso."
+            )
 
-        # Regra: "Sim" exige descrição
-        if attrs["exibe_dado_pessoal"] and not attrs["dados_pessoais_exibidos"].strip():
+        exibe_pessoal = attrs.get("exibe_dado_pessoal", getattr(self.instance, "exibe_dado_pessoal", False))
+        dados_pessoais = attrs.get("dados_pessoais_exibidos", getattr(self.instance, "dados_pessoais_exibidos", ""))
+        if exibe_pessoal and not dados_pessoais.strip():
             raise serializers.ValidationError(
                 {"dados_pessoais_exibidos": "Informe quais dados pessoais são exibidos."}
             )
-        if attrs["exibe_dado_sensivel"] and not attrs["dados_sensiveis_exibidos"].strip():
+
+        exibe_sensivel = attrs.get("exibe_dado_sensivel", getattr(self.instance, "exibe_dado_sensivel", False))
+        dados_sensiveis = attrs.get("dados_sensiveis_exibidos", getattr(self.instance, "dados_sensiveis_exibidos", ""))
+        if exibe_sensivel and not dados_sensiveis.strip():
             raise serializers.ValidationError(
                 {"dados_sensiveis_exibidos": "Informe quais dados sensíveis são exibidos."}
             )
