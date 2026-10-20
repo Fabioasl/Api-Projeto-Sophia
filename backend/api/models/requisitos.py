@@ -1,5 +1,5 @@
 from django.db import models
 
 class Requisitos(models.Model):
-    nome =  models.CharField(max_length=255)
-    descricao = models.TextField(max_length=255)
+    nome =  models.CharField(verbose_name="Nome do requisito",max_length=255)
+    descricao = models.TextField(verbose_name="Descrição do requisito",max_length=255)
