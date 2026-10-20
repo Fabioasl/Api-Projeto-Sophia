@@ -1,6 +1,8 @@
 from django.urls import include, path
 
-from api.views.requisitos import RequisitosView
+from .routers.requisitos import requisitosRouter
+
 urlpatterns = [
-    path("requisitos/", RequisitosView.as_view()),
+    path("", include(requisitosRouter.urls)),
+
 ]

@@ -1,12 +1,9 @@
 from rest_framework.response import Response
-from rest_framework.views import APIView
-
+from rest_framework import viewsets
 from api.serializers.requisitos import RequisitosSerializer
+from api.models.requisitos import Requisitos
 
 
-class RequisitosView(APIView):
-    def post(self, request):
-        serializer = RequisitosSerializer(data=request.data)
-        serializer.is_valid(raise_exception=True)
-        requisito = serializer.save()
-        return Response(RequisitosSerializer(requisito).data, status=201)
+class RequisitosViewSet(viewsets.ModelViewSet):
+    queryset = Requisitos.objects.all()
+    serializer_class = RequisitosSerializer
