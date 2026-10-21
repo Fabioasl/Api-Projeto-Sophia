@@ -1,5 +1,5 @@
 import pytest
-
+from api.models.requisitos import Requisitos
 pytestmark = pytest.mark.django_db
 URL_REQUISITOS = "/requisitos/"
 FORMATO_PADRAO = "json"
@@ -15,4 +15,14 @@ def test_criar_requisito_sem_descricao_retorna_400(api_client):
 
     assert resp.status_code == 400
     assert "descricao" in resp.data
+
+def test_deletar_requisito_retorna_204(api_client):
+    requisito = Requisitos.objects.create(
+        nome="Controle de Acesso", 
+        descricao="Apenas usuários autorizados"
+    )
+    resp = api_client.delete(f"{URL_REQUISITOS}{requisito.id}/")
+
+    assert resp.status_code == 204
+    assert not Requisitos.objects.filter(id=requisito.id).exists()
 
