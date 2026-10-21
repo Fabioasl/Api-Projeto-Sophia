@@ -1,8 +1,10 @@
 import pytest
 from api.models.requisitos import Requisitos
 pytestmark = pytest.mark.django_db
+
 URL_REQUISITOS = "/requisitos/"
 FORMATO_PADRAO = "json"
+
 
 def test_criar_requisito_com_descricao_retorna_descricao(api_client):
     resp = api_client.post(URL_REQUISITOS, {"nome":  "Criptografia", "descricao" : "Dados protegidos em repouso" }, format=FORMATO_PADRAO)
@@ -21,7 +23,8 @@ def test_deletar_requisito_retorna_204(api_client):
         nome="Controle de Acesso", 
         descricao="Apenas usuários autorizados"
     )
-    resp = api_client.delete(f"{URL_REQUISITOS}{requisito.id}/")
+    url_delete = f"{URL_REQUISITOS}{requisito.id}/"
+    resp = api_client.delete(url_delete)
 
     assert resp.status_code == 204
     assert not Requisitos.objects.filter(id=requisito.id).exists()
