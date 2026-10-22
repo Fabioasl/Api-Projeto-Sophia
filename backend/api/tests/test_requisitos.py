@@ -7,13 +7,15 @@ FORMATO_PADRAO = "json"
 
 
 def test_criar_requisito_com_descricao_retorna_descricao(api_client):
-    resp = api_client.post(URL_REQUISITOS, {"nome":  "Criptografia", "descricao" : "Dados protegidos em repouso" }, format=FORMATO_PADRAO)
+    body =  {"nome":  "Criptografia", "descricao" : "Dados protegidos em repouso" }
+    resp = api_client.post(URL_REQUISITOS,body, format=FORMATO_PADRAO)
 
     assert resp.status_code == 201
     assert resp.data["descricao"] == "Dados protegidos em repouso"
 
 def test_criar_requisito_sem_descricao_retorna_400(api_client):
-    resp = api_client.post(URL_REQUISITOS, {"nome": "Criptografia"}, format=FORMATO_PADRAO)
+    body = {"nome": "Criptografia"}
+    resp = api_client.post(URL_REQUISITOS, body, format=FORMATO_PADRAO)
 
     assert resp.status_code == 400
     assert "descricao" in resp.data
@@ -41,7 +43,8 @@ def test_atualizar_por_completo_requisito_retorna_200(api_client):
         descricao="Andamento do projeto"
     )   
     url = f"{URL_REQUISITOS}{requisito.id}/"
-    resp = api_client.put(url, {"nome": "Andamento Atualizado", "descricao": "Andamento do projeto atualizado"}, format=FORMATO_PADRAO)
+    body = {"nome": "Andamento Atualizado", "descricao": "Andamento do projeto atualizado"}
+    resp = api_client.put(url, body, format=FORMATO_PADRAO)
     assert resp.status_code == 200
 
 
@@ -49,6 +52,7 @@ def test_atualizar_parcial_requisito_retona_200(api_client):
     requisito = Requisitos.objects.create(
         nome="Rapidez",
     )
-
-    resp = api_client.patch(f"{URL_REQUISITOS}{requisito.id}/", {"nome": "Rapidez", "descricao": "Projeto deve responder em menos de 1 segundo"})
+    url = f"{URL_REQUISITOS}{requisito.id}/"
+    body = {"nome": "Rapidez", "descricao": "Projeto deve responder em menos de 1 segundo"}
+    resp = api_client.patch(url, body, format=FORMATO_PADRAO)
     assert resp.status_code == 200
