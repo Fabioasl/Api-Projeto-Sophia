@@ -41,7 +41,14 @@ def test_atualizar_por_completo_requisito_retorna_200(api_client):
         descricao="Andamento do projeto"
     )   
     url = f"{URL_REQUISITOS}{requisito.id}/"
-    resp = api_client.put(url, {"nome": "Andamento Atualizado", "descricao": "Andamento do projeto atualizado"})
+    resp = api_client.put(url, {"nome": "Andamento Atualizado", "descricao": "Andamento do projeto atualizado"}, format=FORMATO_PADRAO)
     assert resp.status_code == 200
 
 
+def test_atualizar_parcial_requisito_retona_200(api_client):
+    requisito = Requisitos.objects.create(
+        nome="Rapidez",
+    )
+
+    resp = api_client.patch(f"{URL_REQUISITOS}{requisito.id}/", {"nome": "Rapidez", "descricao": "Projeto deve responder em menos de 1 segundo"})
+    assert resp.status_code == 200
