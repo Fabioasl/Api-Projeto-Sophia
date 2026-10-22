@@ -29,3 +29,18 @@ def test_deletar_requisito_retorna_204(api_client):
     assert resp.status_code == 204
     assert not Requisitos.objects.filter(id=requisito.id).exists()
 
+def test_deletar_requisito_inexistente_retorna_404(api_client):
+
+    id = None
+    resp = api_client.delete(f"{URL_REQUISITOS}{id}/")
+    assert resp.status_code == 404
+
+def test_atualizar_por_completo_requisito_retorna_200(api_client):
+    requisito = Requisitos.objects.create(
+        nome="Andamento",
+        descricao="Andamento do projeto"
+    )   
+    resp = api_client.put(f"{URL_REQUISITOS}{requisito.id}/", {"nome": "Andamento Atualizado", "descricao": "Andamento do projeto atualizado"})
+    assert resp.status_code == 200
+
+
