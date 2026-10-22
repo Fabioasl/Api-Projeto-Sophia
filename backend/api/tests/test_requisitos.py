@@ -40,7 +40,8 @@ def test_atualizar_por_completo_requisito_retorna_200(api_client):
         nome="Andamento",
         descricao="Andamento do projeto"
     )   
-    resp = api_client.put(f"{URL_REQUISITOS}{requisito.id}/", {"nome": "Andamento Atualizado", "descricao": "Andamento do projeto atualizado"})
+    url = f"{URL_REQUISITOS}{requisito.id}/"
+    resp = api_client.put(url, {"nome": "Andamento Atualizado", "descricao": "Andamento do projeto atualizado"})
     assert resp.status_code == 200
 
 
