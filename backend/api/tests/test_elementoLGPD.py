@@ -3,10 +3,10 @@ from api.models.elementoLGPD import ElementoLGPD
 pytestmark = pytest.mark.django_db
 
 
-def test_criar_elemntoLGPD_retonar_200(api_client):
+def test_criar_elementoLGPD_retorna_201(api_client):
     resp = api_client.post("/elementoLGPD/", { "nome": "Coleta", "codigo": "LGPD-TRAT-01", "descricao": "Operação de obtenção de dados pessoais junto ao titular ou a terceiros.", "referencia": "Art. 5º, X"}, format="json")
 
-    assert resp.status_code ==  200
+    assert resp.status_code ==  201
 
 
 def test_deletar_elementoLGPD_retona_204(api_client):
