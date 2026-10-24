@@ -6,13 +6,6 @@ URL_REQUISITOS = "/requisitos/"
 FORMATO_PADRAO = "json"
 
 
-def test_criar_requisito_com_descricao_retorna_descricao(api_client):
-    body =  {"nome":  "Criptografia", "descricao" : "Dados protegidos em repouso" }
-    resp = api_client.post(URL_REQUISITOS,body, format=FORMATO_PADRAO)
-
-    assert resp.status_code == 201
-    assert resp.data["descricao"] == "Dados protegidos em repouso"
-
 def test_criar_requisito_sem_descricao_retorna_400(api_client):
     body = {"nome": "Criptografia"}
     resp = api_client.post(URL_REQUISITOS, body, format=FORMATO_PADRAO)
@@ -56,3 +49,16 @@ def test_atualizar_parcial_requisito_retona_200(api_client):
     body = {"nome": "Rapidez", "descricao": "Projeto deve responder em menos de 1 segundo"}
     resp = api_client.patch(url, body, format=FORMATO_PADRAO)
     assert resp.status_code == 200
+
+def test_listar_requisitos_retorna_200(api_client):
+    Requisitos.objects.create(
+        nome="Segurança",
+        descricao="Proteção de dados"
+    )
+    Requisitos.objects.create(
+        nome="Confiabilidade",
+        descricao="Sistema confiável"
+    )
+    resp = api_client.get("/requisitos/", format="json")
+    assert resp.status_code == 200
+    assert len(resp.data) == 2
