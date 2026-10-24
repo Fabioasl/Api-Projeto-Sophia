@@ -59,6 +59,6 @@ def test_listar_requisitos_retorna_200(api_client):
         nome="Confiabilidade",
         descricao="Sistema confiável"
     )
-    resp = api_client.get("/requisitos/", format="json")
+    resp = api_client.get(URL_REQUISITOS, format=FORMATO_PADRAO)
     assert resp.status_code == 200
     assert len(resp.data) == 2
