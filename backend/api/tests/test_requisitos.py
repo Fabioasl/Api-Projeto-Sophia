@@ -5,6 +5,13 @@ pytestmark = pytest.mark.django_db
 URL_REQUISITOS = "/requisitos/"
 FORMATO_PADRAO = "json"
 
+def test_criar_requisito_retorna_201(api_client):
+    body =  {"nome":  "Criptografia", "descricao" : "Dados protegidos em repouso" }
+    resp = api_client.post(URL_REQUISITOS,body, format=FORMATO_PADRAO)
+
+    assert resp.status_code == 201
+    assert resp.data["descricao"] == "Dados protegidos em repouso"
+
 
 def test_criar_requisito_sem_descricao_retorna_400(api_client):
     body = {"nome": "Criptografia"}
