@@ -12,16 +12,16 @@ def test_criar_dados_retorna_201(api_client):
 
 def test_listar_dados_retonar_200(api_client):
     Dados.objects.create(dado=True, descricao="Dado muito sensível inserido aqui",tipo= "pes")
-    Dados.objects.create(dado=False, descricao=None, tipo=None)
+    Dados.objects.create(dado=False, descricao="None", tipo="None")
     
     resp = api_client.get("/dados/")
 
     assert resp.status_code == 200
 
 def test_deletar_dados_retorna_204(api_client):
-    dado = Dados.objects.create(dado=False, descricao=None, tipo=None)
+    dado = Dados.objects.create(dado=False, descricao="None", tipo="None")
 
-    resp = api_client.delete(f"/dados{dado.id}/")
+    resp = api_client.delete(f"/dados/{dado.id}/")
 
     assert resp.status_code == 204
 
@@ -31,7 +31,7 @@ def test_deletar_dados_inexistente_retonar_404(api_client):
 
 
 def test_atualizar_dados_retonar_200(api_client):
-    dado = Dados.objects.create(dado=False, descricao=None, tipo=None)
+    dado = Dados.objects.create(dado=False, descricao="None", tipo="None")
 
     resp = api_client.put(f"/dados/{dado.id}/",{"dado": True, "descricao": "CPF do usuário", "tipo": "sen"},format="json")
 
