@@ -53,7 +53,7 @@ def test_atualizar_parcial_requisito_retona_200(api_client):
         nome="Rapidez",
     )
     url = f"{URL_REQUISITOS}{requisito.id}/"
-    body = {"nome": "Rapidez", "descricao": "Projeto deve responder em menos de 1 segundo"}
+    body = { "descricao": "Projeto deve responder em menos de 1 segundo"}
     resp = api_client.patch(url, body, format=FORMATO_PADRAO)
     assert resp.status_code == 200
 

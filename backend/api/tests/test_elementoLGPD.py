@@ -37,7 +37,7 @@ def test_atualizar_elementoLGPD_retonar_200(api_client):
 def test_atualizar_elemntoLGPD_parcialmente_retona_200(api_client):
     elemento = ElementoLGPD.objects.create(nome="Armazenamento", codigo="LGPD-TRAT-02", descricao="y", referencia="z")
     url = f"{URL_PADRAO}{elemento.id}/"
-    body = {"nome": "Armazenamento", "codigo": "LGPD-TRAT-02", "descricao": "Manutenção ou retenção de dados pessoais em repositório, físico ou digital.", "referencia": "Art. 5º, X"}
+    body = {"descricao": "Manutenção ou retenção de dados pessoais em repositório, físico ou digital.", "referencia": "Art. 5º, X"}
     resp = api_client.patch(url, body, format=FORMATO_PADRAO)
     assert resp.status_code ==  200
 

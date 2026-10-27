@@ -42,8 +42,8 @@ def test_atualizar_cdu_retorna_200(api_client):
 
 def test_atualizar_cdu_parcialmente_retorna_200(api_client):
     cdu = Cdu.objects.create(nome="x", objetivo="Visualizar todos os requisitos do projeto", pre_condicoes="Usuário autenticado", pos_condicoes="Lista de requisitos exibida")
-    body = {"nome": "Listar requisitos do projeto","objetivo": "Visualizar apenas os requisitos de um projeto específico","pre_condicoes": "Usuário autenticado e projeto selecionado","pos_condicoes": "Lista filtrada de requisitos exibida"}
+    body = {"nome": "Listar requisitos do projeto","objetivo": "Visualizar apenas os requisitos de um projeto específico"}
     url = f"{URL_PADRAO}{cdu.id}/"
-    resp = api_client.put(url, body, format=FORMATO_PADRAO)
+    resp = api_client.patch(url, body, format=FORMATO_PADRAO)
     assert resp.status_code == 200
 

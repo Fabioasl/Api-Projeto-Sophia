@@ -50,7 +50,7 @@ def test_atualizar_dados_parcialmente_retonar_200(api_client):
 
     dado = Dados.objects.create(dado=True, descricao="CPF do usuário", tipo="sen")
     url = f"{URL_PADRAO}{dado.id}/"
-    body = {"dado": True, "descricao": "CNPJ do usuário", "tipo": "sen"}
+    body = {"descricao": "CNPJ do usuário", "tipo": "sen"}
 
     resp = api_client.patch(url,body,format=FORMATO_PADRAO)
 
