@@ -5,12 +5,13 @@ from .routers.elementoLGPD import elementoLGPDRouter
 from .routers.historiaUsuario import historiaUsuarioRouter
 from .routers.cdu import cduRouter
 from .routers.dados import dadosRouter
+from .routers.privacidade import privacidadeRouter
 
 urlpatterns = [
     path("", include(requisitosRouter.urls)),
     path("", include(elementoLGPDRouter.urls)),
     path("", include(historiaUsuarioRouter.urls)),
     path("", include(cduRouter.urls)),
-    path("", include(dadosRouter.urls))
-
+    path("", include(dadosRouter.urls)),
+    path("", include(privacidadeRouter.urls))
 ]
