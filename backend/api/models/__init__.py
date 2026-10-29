@@ -4,3 +4,4 @@ from .historiaUsuario import HistoriaUsuario
 from .cdu import Cdu
 from .dados import Dados
 from .privacidade import Privacidade
+from .artefatoRequisito import ArtefatoRequisito
