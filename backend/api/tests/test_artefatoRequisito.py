@@ -90,4 +90,4 @@ def test_atualizar_artefato_com_cdu_parcialmente_retorna_200(api_client):
     body = {"exibe_dado_sensivel": True, "dados_sensiveis_exibidos": "Resultados de exames"}
     resp = api_client.patch(url,body,format=FORMATO_PADRAO)
 
-    assert resp.status_code == 200
+    assert resp.status_code == 200,resp.content
