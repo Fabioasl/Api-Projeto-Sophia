@@ -13,8 +13,15 @@ class ArtefatoRequisitoSerializer(serializers.ModelSerializer):
         fields = "__all__"
 
     def validate(self, attrs):
-        if attrs.get("historia_usuario") and attrs.get("caso_de_uso"):
+        hu = attrs.get("historia_usuario", getattr(self.instance, "historia_usuario", None))
+        cdu = attrs.get("caso_de_uso", getattr(self.instance, "caso_de_uso", None))
+
+        if hu and cdu:
             raise serializers.ValidationError(
                 "Escolha apenas uma história de usuário OU um caso de uso, não os dois."
+            )
+        if not hu and not cdu:
+            raise serializers.ValidationError(
+                "Escola uma história de usuário ou um caso de uso."
             )
         return attrs
