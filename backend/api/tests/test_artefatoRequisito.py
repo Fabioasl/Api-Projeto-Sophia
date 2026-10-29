@@ -19,6 +19,18 @@ def test_criar_artefato_retorna_201(api_client):
 
     assert resp.status_code == 201
 
+def test_criar_artefato_com_hu_e_cdu_retorna_400(api_client):
+    requisito = Requisitos.objects.create(nome="Criptografia", descricao="Dados protegidos")
+    privacidade = Privacidade.objects.create(consentimento="sim", contribuicao_pos="aju", contribuicao_neg="pre")
+    privacidade.requisitos.add(requisito)
+    hu = HistoriaUsuario.objects.create(titulo="Criar conta", role="usuário", goal="poder criar uma conta", benefit="acessar o sistema")
+    cdu = Cdu.objects.create(nome="Autenticar usuário", objetivo="Permitir o acesso ao sistema", pre_condicoes="Usuário cadastrado", pos_condicoes="Sessão iniciada")
+
+    resp = api_client.post("/artefatoRequisito/", {"historia_usuario": hu.id,"privacidade": privacidade.id, "caso_de_uso": cdu.id, "exibe_dado_pessoal": True,"dados_pessoais_exibidos": "Nome, RG, CPF","exibe_dado_sensivel": True,"dados_sensiveis_exibidos": "Resultados de exames, diagnósticos"}, format="json")
+
+    assert resp.status_code == 400, resp.content
+
+
 
 def test_listar_artefato_retorna_200(api_client):
     requisito = Requisitos.objects.create(nome="Criptografia", descricao="Dados protegidos")
