@@ -39,7 +39,30 @@ def test_criar_artefato_sem_hu_e_cdu_retonar_400(api_client):
     resp = api_client.post("/artefatoRequisito/",{"historia_usuario": None,"privacidade": privacidade.id, "caso_de_uso": None, "exibe_dado_pessoal": True,"dados_pessoais_exibidos": "Nome, RG, CPF","exibe_dado_sensivel": True,"dados_sensiveis_exibidos": "Resultados de exames, diagnósticos"} , format="json")
     assert resp.status_code == 400
 
+def test_criar_artefato_selecionando_dados_pessoais_sem_informar_quais_retorna_400(api_client):
+    requisito = Requisitos.objects.create(nome="Criptografia", descricao="Dados protegidos")
+    privacidade = Privacidade.objects.create(consentimento="sim", contribuicao_pos="aju", contribuicao_neg="pre")
+    privacidade.requisitos.add(requisito)
+    cdu = Cdu.objects.create(nome="Autenticar usuário", objetivo="Permitir o acesso ao sistema", pre_condicoes="Usuário cadastrado", pos_condicoes="Sessão iniciada")
 
+    resp = api_client.post("/artefatoRequisito/",{"caso_de_uso": cdu.id, "privacidade": privacidade.id, "exibe_dado_pessoal": True, "dados_pessoais_exibidos": "", "exibe_dado_sensivel": False},format="json",
+    )
+
+    assert resp.status_code == 400, resp.content
+    assert "dados_pessoais_exibidos" in resp.data
+
+
+def test_criar_artefato_selecionando_dados_sensiveis_sem_informar_quais_retorna_400(api_client):
+    requisito = Requisitos.objects.create(nome="Auditoria", descricao="Registro das ações realizadas no sistema")
+    privacidade = Privacidade.objects.create(consentimento="nao", contribuicao_pos="gar", contribuicao_neg="com")
+    privacidade.requisitos.add(requisito)
+    cdu = Cdu.objects.create(nome="Excluir requisito", objetivo="Remover um requisito criado por engano", pre_condicoes="Requisito existente", pos_condicoes="Requisito removido da lista")
+
+    resp = api_client.post( "/artefatoRequisito/", {"caso_de_uso": cdu.id, "privacidade": privacidade.id,  "exibe_dado_pessoal": False,  "exibe_dado_sensivel": True, "dados_sensiveis_exibidos": ""}, format="json",
+    )
+
+    assert resp.status_code == 400, resp.content
+    assert "dados_sensiveis_exibidos" in resp.data
 
 def test_listar_artefato_retorna_200(api_client):
     requisito = Requisitos.objects.create(nome="Criptografia", descricao="Dados protegidos")
