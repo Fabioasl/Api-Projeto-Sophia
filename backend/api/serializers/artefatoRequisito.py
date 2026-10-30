@@ -30,5 +30,13 @@ class ArtefatoRequisitoSerializer(serializers.ModelSerializer):
             raise serializers.ValidationError(
                 {"dados_sensiveis_exibidos": "Dado sensível selecionado, informe ao menos um dado."}
             )
+        if not exibe_dado_pessoal and dados_pessoais_exibidos:
+            raise serializers.ValidationError(
+                {"dados_pessoais_exibidos": "Dado pessoal não selecionado, não informe nenhum dado."}
+            )
+        if not exibe_dado_sensivel and dados_sensiveis_exibidos:
+            raise serializers.ValidationError(
+                {"dados_sensiveis_exibidos": "Dado sensível não selecionado, não informe nenhum dado."}
+            )
 
         return attrs
