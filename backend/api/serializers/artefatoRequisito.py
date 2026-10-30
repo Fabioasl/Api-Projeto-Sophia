@@ -20,7 +20,7 @@ class ArtefatoRequisitoSerializer(serializers.ModelSerializer):
             )
         if not hu and not cdu:
             raise serializers.ValidationError(
-                "Escola uma história de usuário ou um caso de uso."
+                "Escolha uma história de usuário ou um caso de uso."
             )
         if exibe_dado_pessoal and not dados_pessoais_exibidos:
             raise serializers.ValidationError(

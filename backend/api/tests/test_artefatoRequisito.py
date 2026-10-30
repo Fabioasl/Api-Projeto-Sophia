@@ -51,6 +51,18 @@ def test_criar_artefato_selecionando_dados_pessoais_sem_informar_quais_retorna_4
     assert resp.status_code == 400, resp.content
     assert "dados_pessoais_exibidos" in resp.data
 
+def test_criar_artefato_sem_dados_pessoais_e_informar_quais_retorna_400(api_client):
+    requisito = Requisitos.objects.create(nome="Criptografia", descricao="Dados protegidos")
+    privacidade = Privacidade.objects.create(consentimento="sim", contribuicao_pos="aju", contribuicao_neg="pre")
+    privacidade.requisitos.add(requisito)
+    cdu = Cdu.objects.create(nome="Autenticar usuário", objetivo="Permitir o acesso ao sistema", pre_condicoes="Usuário cadastrado", pos_condicoes="Sessão iniciada")
+    body = {"caso_de_uso": cdu.id, "privacidade": privacidade.id, "exibe_dado_pessoal": False, "dados_pessoais_exibidos": "Nome, Senha", "exibe_dado_sensivel": False}
+
+    resp = api_client.post(URL_PADRAO,body,format=FORMATO_PADRAO)
+
+    assert resp.status_code == 400, resp.content
+    assert "dados_pessoais_exibidos" in resp.data
+
 
 def test_criar_artefato_selecionando_dados_sensiveis_sem_informar_quais_retorna_400(api_client):
     requisito = Requisitos.objects.create(nome="Auditoria", descricao="Registro das ações realizadas no sistema")
@@ -58,6 +70,20 @@ def test_criar_artefato_selecionando_dados_sensiveis_sem_informar_quais_retorna_
     privacidade.requisitos.add(requisito)
     cdu = Cdu.objects.create(nome="Excluir requisito", objetivo="Remover um requisito criado por engano", pre_condicoes="Requisito existente", pos_condicoes="Requisito removido da lista")
     body =  {"caso_de_uso": cdu.id, "privacidade": privacidade.id,  "exibe_dado_pessoal": False,  "exibe_dado_sensivel": True, "dados_sensiveis_exibidos": ""}
+
+    resp = api_client.post(URL_PADRAO, body, format=FORMATO_PADRAO)
+
+    assert resp.status_code == 400, resp.content
+    assert "dados_sensiveis_exibidos" in resp.data
+
+
+
+def test_criar_artefato_sem_dados_sensiveis_e_informar_quais_retorna_400(api_client):
+    requisito = Requisitos.objects.create(nome="Auditoria", descricao="Registro das ações realizadas no sistema")
+    privacidade = Privacidade.objects.create(consentimento="nao", contribuicao_pos="gar", contribuicao_neg="com")
+    privacidade.requisitos.add(requisito)
+    cdu = Cdu.objects.create(nome="Excluir requisito", objetivo="Remover um requisito criado por engano", pre_condicoes="Requisito existente", pos_condicoes="Requisito removido da lista")
+    body =  {"caso_de_uso": cdu.id, "privacidade": privacidade.id,  "exibe_dado_pessoal": False,  "exibe_dado_sensivel": False, "dados_sensiveis_exibidos": "RG, CPF, CNPJ"}
 
     resp = api_client.post(URL_PADRAO, body, format=FORMATO_PADRAO)
 
