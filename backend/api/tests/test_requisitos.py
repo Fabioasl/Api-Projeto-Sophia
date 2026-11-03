@@ -14,7 +14,7 @@ def test_criar_requisito_retorna_201(api_client):
 
 def test_criar_requisito_com_nome_maior_que_80_retorna_400(api_client):
 
-    resp = api_client.post("/requisitos/", {"nome": "Mecanismo Automatizado de Consentimento e Tratamento de Dados Pessoais Sensíveis", "descricao": "Dados protegidos em repouso"}, format="json")
+    resp = api_client.post("/requisitos/", {"nome": "Mecanismo Automatizado de Consentimento e Tratamento de Dados Pessoais Sensíveis.", "descricao": "Dados protegidos em repouso"}, format="json")
 
     assert resp.status_code == 400, resp.content
 
