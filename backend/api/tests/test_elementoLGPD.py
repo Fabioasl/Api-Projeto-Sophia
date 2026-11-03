@@ -3,6 +3,7 @@ from api.models.elementoLGPD import ElementoLGPD
 pytestmark = pytest.mark.django_db
 URL_PADRAO = "/elementoLGPD/"
 FORMATO_PADRAO = "json"
+ELEMENTOLGPD_VALIDO = { "nome": "Coleta", "codigo": "LGPD-TRAT-01", "descricao": "Operação de obtenção de dados pessoais junto ao titular ou a terceiros.", "referencia": "Art. 5º, X"}
 
 def test_criar_elementoLGPD_retorna_201(api_client):
     body =  { "nome": "Coleta", "codigo": "LGPD-TRAT-01", "descricao": "Operação de obtenção de dados pessoais junto ao titular ou a terceiros.", "referencia": "Art. 5º, X"}
@@ -11,25 +12,32 @@ def test_criar_elementoLGPD_retorna_201(api_client):
     assert resp.status_code ==  201,resp.content
 
 def test_criar_elementoLGPD_com_nome_maior_que_50_retorna_400(api_client):
+    body = {**ELEMENTOLGPD_VALIDO, "nome": "a" *51}
 
-    resp = api_client.post("/elementoLGPD/",{ "nome": "Mecanismo Automatizado de Consentimento e Tratamento de Dados Pessoais Sensíveis", "codigo": "LGPD-TRAT-01", "descricao": "Operação de obtenção de dados pessoais junto ao titular ou a terceiros.", "referencia": "Art. 5º, X"}, format="json")
+    resp = api_client.post(URL_PADRAO,body, format=FORMATO_PADRAO)
 
 
     assert resp.status_code == 400, resp.content
 
 def test_criar_elementoLGPD_com_codigo_maior_que_20_retorna_400(api_client):
-    resp = api_client.post("/elementoLGPD/",{ "nome": "Mecanismo Automatizado de Consentimento e Tratamento de Dados Pessoais Sensíveis", "codigo": "REQ-SEC-LGPD-MODULO-01", "descricao": "Operação de obtenção de dados pessoais junto ao titular ou a terceiros.", "referencia": "Art. 5º, X"}, format="json")
+    body = {**ELEMENTOLGPD_VALIDO, "codigo": "a" * 21}
+
+    resp = api_client.post(URL_PADRAO,body, format=FORMATO_PADRAO)
 
     assert resp.status_code == 400, resp.content
 
 
 def test_criar_elementoLGPD_com_descricao_maior_que_256_retorna_400(api_client):
-    resp = api_client.post("/elementoLGPD/",{ "nome": "Mecanismo Automatizado de Consentimento e Tratamento de Dados Pessoais Sensíveis", "codigo": "LGPD-TRAT-01", "descricao": "Módulo de engenharia de software avançado, arquitetado especificamente para capturar, validar, criptografar e persistir o consentimento explícito do titular dos dados, mantendo uma trilha de auditoria imutável, cronológica e totalmente aderida aos requisitos estipulados pelos artigos normativos da Lei Geral de Proteção de Dados (LGPD).", "referencia": "Art. 5º, X"}, format="json")
+    body = {**ELEMENTOLGPD_VALIDO, "descricao": "a" * 257}
+
+    resp = api_client.post(URL_PADRAO,body, format=FORMATO_PADRAO)
 
     assert resp.status_code == 400, resp.content
 
 def test_criar_elementoLGPD_com_referencia_maior_que_16_retorna_400(api_client):
-    resp = api_client.post("/elementoLGPD/",{ "nome": "Coleta", "codigo": "LGPD-TRAT-01", "descricao": "Operação de obtenção de dados pessoais junto ao titular ou a terceiros.", "referencia": "Art. 7º, Inciso I da Lei 13.709"}, format="json")
+    body = {**ELEMENTOLGPD_VALIDO, "referencia": "a" * 17}
+
+    resp = api_client.post(URL_PADRAO,body, format=FORMATO_PADRAO)
     assert resp.status_code == 400, resp.content
 
 
