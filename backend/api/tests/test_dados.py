@@ -13,13 +13,15 @@ def test_criar_dados_retorna_201(api_client):
     assert resp.status_code == 201
 
 def test_criar_dados_com_descricao_maior_que_256_retorna_400(api_client):
+    body = {"dado":True, "descricao":"a" * 257,"tipo": "pes"}
 
-    resp = api_client.post("/dados/",{"dado":True, "descricao":"Dado sensível que identifica de forma única cada cidadão brasileiro perante a Receita Federal, sendo utilizado em cadastros, emissão de notas fiscais, contratos, serviços bancários e diversos outros processos que exigem a identificação precisa do titular, o que exige cuidados especiais de armazenamento, controle de acesso, registro de consultas e eliminação segura em conformidade com a LGPD.","tipo": "pes"},formato="json")
+    resp = api_client.post(URL_PADRAO,body,formato=FORMATO_PADRAO)
 
     assert resp.status_code == 400
-def test_criar_dados_com_descricao_mas_sem_dado_pessoal_ou_sensivel(api_client):
+def test_criar_dados_com_descricao_mas_sem_dado(api_client):
+    body = {"dado":False, "descricao":"Dado muito sensível","tipo": "pes"}
     
-    resp = api_client.post("/dados/",{"dado":False, "descricao":"Dado muito sensível","tipo": "pes"},formato="json")
+    resp = api_client.post(URL_PADRAO , body, formato=FORMATO_PADRAO)
 
     assert resp.status_code == 400
 
@@ -30,8 +32,6 @@ def test_listar_dados_retonar_200(api_client):
     resp = api_client.get(URL_PADRAO)
 
     assert resp.status_code == 200
-
-
 
 def test_deletar_dados_retorna_204(api_client):
     dado = Dados.objects.create(dado=False, descricao="None", tipo="None")
@@ -58,7 +58,7 @@ def test_atualizar_dados_retonar_200(api_client):
 
     assert resp.status_code == 200
 
-def test_atualizar_dados_parcialmente_retonar_200(api_client):
+def test_atualizar_dados_parcialmente_retorna_200(api_client):
 
     dado = Dados.objects.create(dado=True, descricao="CPF do usuário", tipo="sen")
     url = f"{URL_PADRAO}{dado.id}/"
