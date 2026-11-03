@@ -13,16 +13,17 @@ def test_criar_requisito_retorna_201(api_client):
     assert resp.data["descricao"] == "Dados protegidos em repouso"
 
 def test_criar_requisito_com_nome_maior_que_80_retorna_400(api_client):
+    body = {"nome": "a" * 81, "descricao": "Dados protegidos em repouso"}
 
-    resp = api_client.post("/requisitos/", {"nome": "Mecanismo Automatizado de Consentimento e Tratamento de Dados Pessoais Sensíveis.", "descricao": "Dados protegidos em repouso"}, format="json")
+    resp = api_client.post(URL_REQUISITOS, body, format=FORMATO_PADRAO)
 
     assert resp.status_code == 400, resp.content
 
 
 def test_criar_requisito_com_descricao_maior_que_256_retorna_400(api_client):
+    body = {"nome": "Tratamento de Dados Pessoais Sensíveis", "descricao": "a" * 257}
 
-    resp = api_client.post("/requisitos/", {"nome": "Tratamento de Dados Pessoais Sensíveis", "descricao": "O sistema deve prover um mecanismo robusto de anonimização e criptografia ponta a ponta para todos os dados pessoais sensíveis armazenados na base de dados relacional, garantindo que mesmo em caso de acesso não autorizado, as informações permaneçam ilegíveis e totalmente protegidas contra vazamentos, em total conformidade com as diretrizes de segurança da informação e exigências regulatórias da Lei Geral de Proteção de Dados (LGPD)."}, format="json")
-
+    resp = api_client.post(URL_REQUISITOS, body, format=FORMATO_PADRAO)
     assert resp.status_code == 400, resp.content
 
 
