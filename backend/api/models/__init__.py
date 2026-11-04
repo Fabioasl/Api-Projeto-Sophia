@@ -5,3 +5,4 @@ from .cdu import Cdu
 from .dados import Dados
 from .privacidade import Privacidade
 from .artefatoRequisito import ArtefatoRequisito
+from .tratamento import Tratamento
