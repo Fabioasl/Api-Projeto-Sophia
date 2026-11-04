@@ -16,7 +16,8 @@ def test_criar_privacidade_retorna_201(api_client):
 
     assert resp.status_code == 201
 def test_criar_privacidade_sem_requisito_retorna_201(api_client):
-    resp = api_client.post("/privacidade/",{"consentimento": "sim", "requisitos": [], "contribuicao_pos":"aju", "contribuicao_neg":"pre"},format="json")
+    body = {"consentimento": "sim", "requisitos": [], "contribuicao_pos":"aju", "contribuicao_neg":"pre"}
+    resp = api_client.post(URL_PADRAO,body,format=FORMATO_PADRAO)
 
     assert resp.status_code == 201, resp.content
 
