@@ -15,6 +15,10 @@ def test_criar_privacidade_retorna_201(api_client):
     resp = api_client.post(URL_PADRAO,body, format=FORMATO_PADRAO)
 
     assert resp.status_code == 201
+def test_criar_privacidade_sem_requisito_retorna_201(api_client):
+    resp = api_client.post("/privacidade/",{"consentimento": "sim", "requisitos": [], "contribuicao_pos":"aju", "contribuicao_neg":"pre"},format="json")
+
+    assert resp.status_code == 201, resp.content
 
 def test_listar_privacidade_retorna_200(api_client):
     re1 = Requisitos.objects.create(nome="Controle de acesso", descricao="Acesso restrito a usuários autorizados")
