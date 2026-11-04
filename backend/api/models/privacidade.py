@@ -8,7 +8,7 @@ class Privacidade(models.Model):
     valida_consentimento = (("sim", "Sim"), ("nao", "Não"))
 
     consentimento = models.CharField(verbose_name="Consentimento",choices=valida_consentimento)
-    requisitos = models.ManyToManyField(Requisitos, related_name="privacidade_requisitos")
+    requisitos = models.ManyToManyField(Requisitos, blank=True, related_name="privacidade_requisitos")
     contribuicao_pos = models.CharField(verbose_name="Contribuição Positiva",choices=pos)
     contribuicao_neg = models.CharField(verbose_name="Contribuição Negativa", choices=neg)
     
