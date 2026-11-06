@@ -10,7 +10,7 @@ class Tratamento(models.Model):
         related_name="tratamentos",
         on_delete=models.CASCADE,
     )
-    finalidade = models.CharField(verbose_name="Finalidade")
-    observacao = models.CharField(verbose_name="Observação")
+    finalidade = models.CharField(verbose_name="Finalidade", max_length=256)
+    observacao = models.CharField(verbose_name="Observação", max_length=256)
     elementos = models.ManyToManyField(ElementoLGPD)
     requisitos = models.ManyToManyField(Requisitos)
