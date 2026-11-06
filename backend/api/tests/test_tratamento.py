@@ -17,6 +17,27 @@ def test_criar_tratamento_retorna_201(api_client):
     resp = api_client.post("/tratamento/", {"artefato": artefato.id, "finalidade": "emitir nota fiscal", "observacao": "dados mantidos por 5 anos", "elementos": [elemento.id],"requisitos": [requisito.id]}, format="json")
 
     assert resp.status_code == 201, resp.content
+def test_criar_tratamento_com_finalidade_maior_que_256_retorna_400(api_client):
+    privacidade = Privacidade.objects.create(consentimento="sim", contribuicao_pos="aju", contribuicao_neg="pre")
+    hu = HistoriaUsuario.objects.create(titulo="Criar conta", role="usuário", goal="poder criar uma conta", benefit="acessar o sistema")
+    elemento = ElementoLGPD.objects.create(nome="Coleta", codigo="LGPD-TRAT-01", descricao="Obtenção de dados pessoais.", referencia="Art. 5º, X")
+    artefato = ArtefatoRequisito.objects.create(historia_usuario=hu, privacidade=privacidade)
+    requisito = Requisitos.objects.create(nome="Criptografia", descricao="Dados protegidos")
+
+    resp = api_client.post("/tratamento/", {"artefato": artefato.id, "finalidade": "aqui vai um exemplo de finalidade bem grande para que possamos atingir o limite de 256 caracteres e validar o funcionamento proposto pelo teste acima, com isso em mente tenho que enrolar para esse teste crescer mais ainda e alcançar o limite exigido pelo teste", "observacao": "dados mantidos por 5 anos", "elementos": [elemento.id],"requisitos": [requisito.id]}, format="json")
+
+    assert resp.status_code == 400, resp.content
+
+def test_criar_tratamento_com_observacao_maior_que_256_retorna_400(api_client):
+    privacidade = Privacidade.objects.create(consentimento="sim", contribuicao_pos="aju", contribuicao_neg="pre")
+    hu = HistoriaUsuario.objects.create(titulo="Criar conta", role="usuário", goal="poder criar uma conta", benefit="acessar o sistema")
+    elemento = ElementoLGPD.objects.create(nome="Coleta", codigo="LGPD-TRAT-01", descricao="Obtenção de dados pessoais.", referencia="Art. 5º, X")
+    artefato = ArtefatoRequisito.objects.create(historia_usuario=hu, privacidade=privacidade)
+    requisito = Requisitos.objects.create(nome="Criptografia", descricao="Dados protegidos")
+
+    resp = api_client.post("/tratamento/", {"artefato": artefato.id, "finalidade": "alcançar o limite do teste", "observacao": "aqui vai um exemplo de observacao bem grande para que possamos atingir o limite de 256 caracteres e validar o funcionamento proposto pelo teste acima, com isso em mente tenho que enrolar para esse teste crescer mais ainda e alcançar o limite exigido pelo teste", "elementos": [elemento.id],"requisitos": [requisito.id]}, format="json")
+
+    assert resp.status_code == 400, resp.content
 
 
 def test_deletar_tratamento_retorna_204(api_client):
