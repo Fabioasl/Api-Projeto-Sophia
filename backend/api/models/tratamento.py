@@ -11,6 +11,6 @@ class Tratamento(models.Model):
         on_delete=models.CASCADE,
     )
     finalidade = models.CharField(verbose_name="Finalidade", max_length=256)
-    observacao = models.CharField(verbose_name="Observação", max_length=256)
-    elementos = models.ManyToManyField(ElementoLGPD)
-    requisitos = models.ManyToManyField(Requisitos)
+    observacao = models.CharField(verbose_name="Observação", max_length=256, blank=True)
+    elementos = models.ManyToManyField(ElementoLGPD, blank=True, null=True)
+    requisitos = models.ManyToManyField(Requisitos, blank=True, null=True)
