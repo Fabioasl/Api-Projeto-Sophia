@@ -55,6 +55,29 @@ def test_criar_tratamento_com_observacao_maior_que_256_retorna_400(api_client):
 
     assert resp.status_code == 400, resp.content
 
+def test_criar_tratamento_sem_elementos_retorna_201(api_client):
+    artefato = criar_artefato_hu()
+    requisito = criar_requisito()
+    body = {"artefato": artefato.id, "finalidade": "emitir nota fiscal", "observacao": "dados mantidos por 5 anos", "elementos": [], "requisitos": [requisito.id]}
+    resp = api_client.post(URL_PADRAO, body, format=FORMATO_PADRAO)
+
+    assert resp.status_code == 201, resp.content
+
+def test_criar_tratamento_sem_requisitos_retorna_201(api_client):
+    artefato = criar_artefato_hu()
+    elemento = criar_elemento_lgpd()
+    body = {"artefato": artefato.id, "finalidade": "emitir nota fiscal", "observacao": "dados mantidos por 5 anos", "elementos": [elemento.id], "requisitos": []}
+    resp = api_client.post(URL_PADRAO, body, format=FORMATO_PADRAO)
+
+    assert resp.status_code == 201, resp.content
+def test_criar_tratamento_sem_observacao_retona_201(api_client):
+    artefato = criar_artefato_hu()
+    elemento = criar_elemento_lgpd()
+    requisito = criar_requisito()
+    body = {"artefato": artefato.id, "finalidade": "emitir nota fiscal", "elementos": [elemento.id], "requisitos": [requisito.id]}
+    resp = api_client.post(URL_PADRAO, body, format=FORMATO_PADRAO)
+
+    assert resp.status_code == 201, resp.content
 
 def test_deletar_tratamento_retorna_204(api_client):
     artefato = criar_artefato_hu()
