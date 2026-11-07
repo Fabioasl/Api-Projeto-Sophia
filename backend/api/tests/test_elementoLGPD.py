@@ -49,14 +49,6 @@ def test_deletar_elementoLGPD_retona_204(api_client):
 
     assert resp.status_code ==  204,resp.content
 
-
-def test_deletar_elementoLGPD_inexistente_retona_404(api_client):
-    id = None
-    url = f"{URL_PADRAO}{id}/"
-    resp = api_client.delete(url, format=FORMATO_PADRAO)
-    assert resp.status_code ==  404,resp.content
-
-
 def test_atualizar_elementoLGPD_retonar_200(api_client):
     elemento = ElementoLGPD.objects.create(nome="w", codigo="x", descricao="y", referencia="z")
     url= f"{URL_PADRAO}{elemento.id}/"

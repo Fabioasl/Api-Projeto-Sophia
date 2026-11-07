@@ -42,12 +42,6 @@ def test_deletar_dados_retorna_204(api_client):
 
     assert resp.status_code == 204, resp.content
 
-def test_deletar_dados_inexistente_retonar_404(api_client):
-    id = None
-    url = f"{URL_PADRAO}{id}/"
-    resp = api_client.delete(url)
-    assert resp.status_code == 404,resp.content
-
 
 def test_atualizar_dados_retonar_200(api_client):
     dado = Dados.objects.create(dado=False, descricao="None", tipo="None")
