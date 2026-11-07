@@ -16,20 +16,20 @@ def test_criar_HU_com_titulo_maior_que_50_retorna_400(api_client):
     resp = api_client.post(URL_PADRAO, body,format=FORMATO_PADRAO)
 
     assert resp.status_code == 400, resp.content
-def test_criar_HU_com_role_maior_que_200_retorna_400(api_client):
-    body = {**HU_VALIDA, "role": "a" * 201}
+def test_criar_HU_com_role_maior_que_256_retorna_400(api_client):
+    body = {**HU_VALIDA, "role": "a" * 257}
 
     resp = api_client.post(URL_PADRAO, body, format=FORMATO_PADRAO)
     assert resp.status_code == 400, resp.content
     
-def test_criar_HU_com_goal_maior_que_200_retorna_400(api_client):
-    body = {**HU_VALIDA, "goal": "a" * 201}
+def test_criar_HU_com_goal_maior_que_256_retorna_400(api_client):
+    body = {**HU_VALIDA, "goal": "a" * 257}
 
     resp = api_client.post(URL_PADRAO, body, format=FORMATO_PADRAO)
     assert resp.status_code == 400, resp.content
 
-def test_criar_HU_com_benefit_maior_que_200_retorna_400(api_client):
-    body = {**HU_VALIDA, "benefit": "a" * 201}
+def test_criar_HU_com_benefit_maior_que_256_retorna_400(api_client):
+    body = {**HU_VALIDA, "benefit": "a" * 257}
 
     resp = api_client.post(URL_PADRAO, body, format=FORMATO_PADRAO)
     assert resp.status_code == 400, resp.content
