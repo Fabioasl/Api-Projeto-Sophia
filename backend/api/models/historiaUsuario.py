@@ -8,5 +8,3 @@ class HistoriaUsuario(models.Model):
     goal = models.CharField(verbose_name="Quero", max_length=256)
     benefit = models.CharField(verbose_name="Para", max_length=256)
     
-    def __str__(self):
-        return self.titulo

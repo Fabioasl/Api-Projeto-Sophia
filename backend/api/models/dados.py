@@ -9,5 +9,3 @@ class Dados(models.Model):
     tipo = models.CharField(verbose_name="tipoDado", default=False, choices=TIPOS)
 
 
-    def __str__(self):
-        return self.dado
