@@ -68,3 +68,9 @@ def test_atualizar_privacidade_parcialmente_retorna_200(api_client):
     resp = api_client.patch(url,body, format=FORMATO_PADRAO)
     assert resp.status_code == 200
 
+def test_str_da_privacidade_retorna_consentimento_e_contribuicoes():
+    privacidade = Privacidade(consentimento="sim", contribuicao_pos="aju", contribuicao_neg="pre")
+
+    assert str(privacidade) == (
+        "Consentimento: sim, Contribuição Positiva: aju, Contribuição Negativa: pre"
+    )

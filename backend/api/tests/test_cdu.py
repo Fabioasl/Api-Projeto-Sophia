@@ -76,3 +76,8 @@ def test_atualizar_cdu_parcialmente_retorna_200(api_client):
     url = f"{URL_PADRAO}{cdu.id}/"
     resp = api_client.patch(url, body, format=FORMATO_PADRAO)
     assert resp.status_code == 200, resp.content
+
+def test_str_do_cdu_retorna_o_nome():
+    cdu = Cdu(nome="Coletar dados pessoais")
+
+    assert str(cdu) == "Coletar dados pessoais"

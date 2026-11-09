@@ -61,3 +61,8 @@ def test_atualizar_dados_parcialmente_retorna_200(api_client):
     resp = api_client.patch(url,body,format=FORMATO_PADRAO)
 
     assert resp.status_code == 200, resp.content
+
+def test_str_de_dados_retorna_a_descricao():
+    dado = Dados(descricao="CPF do usuário")
+
+    assert str(dado) == "CPF do usuário"

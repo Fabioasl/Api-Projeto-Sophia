@@ -151,3 +151,18 @@ def test_atualizar_artefato_com_cdu_parcialmente_retorna_200(api_client):
     )
 
     assert resp.status_code == 200, resp.content
+
+def test_str_do_artefato_com_hu_retorna_titulo_da_hu(db):
+    hu = HistoriaUsuario.objects.create(titulo="Criar conta", role="usuário", goal="criar conta", benefit="acessar")
+    privacidade = Privacidade.objects.create(consentimento="sim", contribuicao_pos="aju", contribuicao_neg="pre")
+    artefato = ArtefatoRequisito.objects.create(historia_usuario=hu, privacidade=privacidade)
+
+    assert str(artefato) == f"Artefato {artefato.pk}: Criar conta"
+
+
+def test_str_do_artefato_com_cdu_retorna_nome_do_cdu(db):
+    cdu = Cdu.objects.create(nome="Autenticar", objetivo="Acesso", pre_condicoes="Cadastrado", pos_condicoes="Logado")
+    privacidade = Privacidade.objects.create(consentimento="sim", contribuicao_pos="aju", contribuicao_neg="pre")
+    artefato = ArtefatoRequisito.objects.create(caso_de_uso=cdu, privacidade=privacidade)
+
+    assert str(artefato) == f"Artefato {artefato.pk}: Autenticar"

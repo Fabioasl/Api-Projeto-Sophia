@@ -71,3 +71,8 @@ def test_atualizar_HU_parcialmente_retorna_200(api_client):
     resp = api_client.patch(url, body, format=FORMATO_PADRAO)
 
     assert resp.status_code == 200,resp.content
+
+def test_str_da_HU_retorna_o_titulo():
+    hu = HistoriaUsuario(titulo="Como usuário, quero poder fazer login")
+
+    assert str(hu) == "Como usuário, quero poder fazer login"

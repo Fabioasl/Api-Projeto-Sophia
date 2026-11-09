@@ -68,3 +68,8 @@ def test_listar_elemntoLGPD_retonar_200(api_client):
     ElementoLGPD.objects.create(nome="Transmissão", codigo="LGPD-TRAT-04", descricao="Movimentação de dados pessoais por meio de redes ou canais de comunicação entre origem e destino.", referencia="Art. 5º, X")
     resp = api_client.get(URL_PADRAO, format=FORMATO_PADRAO)
     assert resp.status_code ==  200,resp.content
+
+def test_str_de_elementoLGPD_retorna_o_nome():
+    elemento = ElementoLGPD(nome="Segurança")
+
+    assert str(elemento) == "Segurança"

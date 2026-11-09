@@ -134,3 +134,8 @@ def test_atualizar_tratamento_parcialmente_retorna_200(api_client):
     resp = api_client.patch(url, body, format=FORMATO_PADRAO)
 
     assert resp.status_code == 200, resp.content
+
+def test_str_de_dados_retorna_a_descricao():
+    tratamento = Tratamento(descricao="Coletar cpf do usuário")
+
+    assert str(tratamento) == "Coletar cpf do usuário"

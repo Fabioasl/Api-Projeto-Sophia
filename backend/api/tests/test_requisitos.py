@@ -84,3 +84,8 @@ def test_listar_requisitos_retorna_200(api_client):
     resp = api_client.get(URL_REQUISITOS, format=FORMATO_PADRAO)
     assert resp.status_code == 200, resp.content
     assert len(resp.data) == 2
+
+def test_str_do_requisito_retorna_o_nome():
+    requisito = Requisitos(nome="Criptografia")
+
+    assert str(requisito) == "Criptografia"
