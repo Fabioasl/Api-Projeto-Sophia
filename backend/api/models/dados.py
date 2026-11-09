@@ -8,4 +8,5 @@ class Dados(models.Model):
     descricao =  models.CharField(verbose_name="Descrição", max_length=256)
     tipo = models.CharField(verbose_name="tipoDado", default=False, choices=TIPOS)
 
-
+    def __str__(self):
+        return self.descricao

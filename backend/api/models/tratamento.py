@@ -14,3 +14,6 @@ class Tratamento(models.Model):
     observacao = models.CharField(verbose_name="Observação", max_length=256, blank=True)
     elementos = models.ManyToManyField(ElementoLGPD, blank=True, null=True)
     requisitos = models.ManyToManyField(Requisitos, blank=True, null=True)
+
+    def __str__(self):
+        return self.finalidade

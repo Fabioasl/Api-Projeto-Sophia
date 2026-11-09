@@ -8,3 +8,5 @@ class Cdu(models.Model):
     pre_condicoes =  models.CharField(verbose_name="Pré-condições", max_length=256)
     pos_condicoes =  models.CharField(verbose_name="Pós-condições", max_length=256)
 
+    def __str__(self):
+        return self.nome

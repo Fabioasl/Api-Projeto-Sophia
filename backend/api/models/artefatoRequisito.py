@@ -20,3 +20,6 @@ class ArtefatoRequisito(models.Model):
 
     criado_em = models.DateTimeField(auto_now_add=True)
 
+    def __str__(self):
+        conteudo = self.historia_usuario or self.caso_de_uso
+        return f"Artefato {self.pk}: {conteudo}"    

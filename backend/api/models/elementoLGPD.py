@@ -7,3 +7,5 @@ class ElementoLGPD(models.Model):
     descricao =  models.CharField(verbose_name="Descrição", max_length=256)
     referencia = models.CharField(verbose_name="Referência", max_length=16)
 
+    def __str__(self):
+        return self.nome
