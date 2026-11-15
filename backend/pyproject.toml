@@ -1,6 +1,6 @@
 [tool.mutmut]
 
-source_paths =  ["api/serializers/artefatoRequisito.py","api/models/artefatoRequisito.py" , "api/views/artefatoRequisito.py"]
+source_paths =  ["api/serializers/dados.py","api/models/dados.py" , "api/views/dados.py"]
 also_copy = [
     "api/",
     "backend/",
