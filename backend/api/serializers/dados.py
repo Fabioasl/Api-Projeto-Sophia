@@ -8,12 +8,12 @@ class DadosSerializer(serializers.ModelSerializer):
         fields = "__all__"
 
     def validate(self, attrs):
-        dado = attrs.get("dado", getattr(self.instance, "Existe dado pessoal/sensível", None))
-        descricao = attrs.get("descricao", getattr(self.instance, "Descrição", None))
+        dado = attrs.get("dado", getattr(self.instance, "dado", None))
+        descricao = attrs.get("descricao", getattr(self.instance, "descricao", None))
 
-        if (self.instance is None) and (not dado) and descricao:
+        if  (not dado) and descricao:
             raise serializers.ValidationError(
-                "Descrição enviada, porém não existe dado pessoa ou sensível"
+                "Descrição enviada, porém não existe dado pessoal ou sensível"
             )
 
         return attrs
