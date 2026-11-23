@@ -33,6 +33,10 @@ def criar_artefato_cdu(**extras):
 def post_artefato(api_client, **campos):
     return api_client.post(URL_PADRAO, campos, format=FORMATO_PADRAO)
 
+def patch_artefato(api_client, artefato, **campos):
+    return api_client.patch(f"{URL_PADRAO}{artefato.id}/", campos, format=FORMATO_PADRAO)
+
+
 
 def test_criar_artefato_retorna_201(api_client):
     hu = criar_hu()
@@ -166,3 +170,86 @@ def test_str_do_artefato_com_cdu_retorna_nome_do_cdu(db):
     artefato = ArtefatoRequisito.objects.create(caso_de_uso=cdu, privacidade=privacidade)
 
     assert str(artefato) == f"Artefato {artefato.pk}: Autenticar"
+
+def test_atualizar_artefato_com_hu_parcialmente_retorna_200(api_client):
+    artefato = criar_artefato_hu()
+
+    resp = api_client.patch(
+        f"{URL_PADRAO}{artefato.id}/",
+        {"exibe_dado_sensivel": True, "dados_sensiveis_exibidos": "Resultados de exames"},
+        format=FORMATO_PADRAO,
+    )
+
+    assert resp.status_code == 200, resp.content
+
+def test_atualizar_somente_dados_pessoais_mantem_flag_salva_retorna_200(api_client):
+    artefato = criar_artefato_hu(exibe_dado_pessoal=True, dados_pessoais_exibidos="Nome, CPF")
+
+    resp = patch_artefato(api_client, artefato, dados_pessoais_exibidos="Nome, CPF, RG")
+
+    assert resp.status_code == 200, resp.content
+
+def test_desmarcar_dado_pessoal_sem_limpar_texto_salvo_retorna_400(api_client):
+    artefato = criar_artefato_hu(exibe_dado_pessoal=True, dados_pessoais_exibidos="Nome, CPF")
+
+    resp = patch_artefato(api_client, artefato, exibe_dado_pessoal=False)
+
+    assert resp.status_code == 400, resp.content
+    assert "dados_pessoais_exibidos" in resp.data
+
+def test_limpar_dados_pessoais_com_flag_salva_marcada_retorna_400(api_client):
+    artefato = criar_artefato_hu(exibe_dado_pessoal=True, dados_pessoais_exibidos="Nome, CPF")
+
+    resp = patch_artefato(api_client, artefato, dados_pessoais_exibidos="")
+
+    assert resp.status_code == 400, resp.content
+    assert "dados_pessoais_exibidos" in resp.data
+
+def test_informar_dados_pessoais_com_flag_salva_desmarcada_retorna_400(api_client):
+    artefato = criar_artefato_hu()
+
+    resp = patch_artefato(api_client, artefato, dados_pessoais_exibidos="Nome, CPF")
+
+    assert resp.status_code == 400, resp.content
+    assert "dados_pessoais_exibidos" in resp.data
+
+def test_atualizar_somente_dados_sensiveis_mantem_flag_salva_retorna_200(api_client):
+    artefato = criar_artefato_hu(exibe_dado_sensivel=True, dados_sensiveis_exibidos="Resultados de exames")
+
+    resp = patch_artefato(api_client, artefato, dados_sensiveis_exibidos="Resultados de exames, diagnósticos")
+
+    assert resp.status_code == 200, resp.content
+
+def test_desmarcar_dado_sensivel_sem_limpar_texto_salvo_retorna_400(api_client):
+    artefato = criar_artefato_hu(exibe_dado_sensivel=True, dados_sensiveis_exibidos="Resultados de exames")
+
+    resp = patch_artefato(api_client, artefato, exibe_dado_sensivel=False)
+
+    assert resp.status_code == 400, resp.content
+    assert "dados_sensiveis_exibidos" in resp.data
+
+def test_limpar_dados_sensiveis_com_flag_salva_marcada_retorna_400(api_client):
+    artefato = criar_artefato_hu(exibe_dado_sensivel=True, dados_sensiveis_exibidos="Resultados de exames")
+
+    resp = patch_artefato(api_client, artefato, dados_sensiveis_exibidos="")
+
+    assert resp.status_code == 400, resp.content
+    assert "dados_sensiveis_exibidos" in resp.data
+
+def test_informar_dados_sensiveis_com_flag_salva_desmarcada_retorna_400(api_client):
+    artefato = criar_artefato_hu()
+
+    resp = patch_artefato(api_client, artefato, dados_sensiveis_exibidos="Resultados de exames")
+
+    assert resp.status_code == 400, resp.content
+    assert "dados_sensiveis_exibidos" in resp.data
+
+
+def test_criar_artefato_sem_informar_dados_pessoais_e_sensiveis_retorna_201(api_client):
+    resp = post_artefato(
+        api_client,
+        historia_usuario=criar_hu().id,
+        privacidade=criar_privacidade().id,
+    )
+
+    assert resp.status_code == 201, resp.content
